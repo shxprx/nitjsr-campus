@@ -1,0 +1,45 @@
+#detail{width:316px;max-height:calc(100dvh - 254px);overflow:auto;scrollbar-width:thin}
+#detail small{display:block;font-size:11.5px;color:#4e626c;margin-top:9px;line-height:1.38;font-weight:700}
+#detail .loc{margin-top:10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.actions>*{display:flex;align-items:center;justify-content:center;background:#e8eee8;color:#183d54;border-radius:10px;min-height:40px;font-size:13px;font-weight:850;text-decoration:none;text-align:center;padding:4px}
+.actions .primary{background:#17425a;color:#fffdf1}
+.actions>*:hover{background:#cae6e5;color:#103249}
+.actions .primary:hover{background:#236685;color:#fff}
+body.street :is(#brand,#finder,#detail,#views,#ghost,#hints,#tags,#credits,#scale,#tools,#north){display:none!important}
+#street{position:absolute;inset:0;pointer-events:none;--paper:#fffdf2f5}
+#street button{pointer-events:auto}
+#streetInfo{position:absolute;left:var(--edge);top:var(--edge);padding:15px 20px 16px;width:max-content;max-width:calc(100% - 192px);border-radius:20px;background:var(--paper)}
+#streetTitle{font:400 27px/1.08 Display,Georgia,serif;letter-spacing:-.02em;margin:6px 0 12px;max-width:360px}
+#streetInfo .kicker{font-size:10px;line-height:1.35}
+#streetInfo .buttons{display:flex;gap:5px}
+#streetInfo button{background:#e5ece6;border-radius:10px;padding:9px 13px;font-size:13px}
+#streetInfo #backMap{background:#173b50;color:white}
+#roadMini{width:142px;aspect-ratio:1;position:absolute;top:var(--edge);right:var(--edge);border-radius:50%;background:#b2d79bf0;box-shadow:0 2px 15px #15394b33;border:4px solid var(--paper)}
+#streetFooter{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);background:var(--paper);padding:13px 20px 12px;border-radius:22px;width:max-content;max-width:96%;text-align:center;display:grid;justify-items:center;gap:8px}
+#turns{display:flex;gap:8px;justify-content:center}
+#turns button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:#173d53;color:white;min-width:92px;min-height:50px;padding:8px 13px}
+#turns button:hover{background:#23788b}
+#streetFooter small{font-size:12px;color:#536872;font-weight:750}
+#face{color:#ad4725;display:flex;align-items:center;gap:6px;font-size:13px;padding:3px}
+#bearing{font-size:18px;line-height:1}
+body.street #attr{background:var(--card);padding:2px 8px;border-radius:8px}
+#loading a{display:block;font-size:14px;color:#175778;margin-top:9px}
+#finder{z-index:9}#menu{box-shadow:0 5px 25px #1732464a}
+@media(max-width:1220px){#detail{bottom:101px;max-height:calc(100dvh - 303px)}}
+@media(max-width:690px){
+ #detail{bottom:98px;max-height:calc(100dvh - 230px);width:calc(100vw - 76px);padding:12px 14px}
+ #detail p{font-size:11.8px;margin:6px 0}#detail h2{margin:6px 0}
+ .actions{margin-top:9px}.actions>*{font-size:12px;min-height:40px}
+ #detail small{font-size:11px}#detail .loc{font-size:10.5px}
+ #streetInfo{top:14px;left:12px;padding:13px 14px;max-width:calc(100% - 116px);border-radius:17px}
+ #streetTitle{font-size:20px}
+ #streetInfo .kicker{font-size:8px;letter-spacing:.12em}
+ #streetInfo button{padding:10px 9px;font-size:12px}
+ #roadMini{right:10px;top:14px;width:86px;border-width:3px}
+ #streetFooter{bottom:33px;padding:9px 12px;gap:6px}
+ #turns{gap:6px}
+ #turns button{min-width:56px;flex-direction:column;gap:3px;font-size:11px;padding:8px 10px}
+}
+@media(max-height:600px){#detail{top:75px;left:12px;bottom:78px;max-height:none}body:has(#detail:not([hidden])) #finder{display:none}#roadMini{width:94px}#streetInfo{padding:10px 14px;top:8px}#streetFooter{bottom:25px;padding:8px 11px;gap:2px}#streetTitle{font-size:19px}#streetInfo button{font-size:12px;padding:6px 9px}}
+

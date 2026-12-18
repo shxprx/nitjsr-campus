@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta name="author" content="SHOURYA PRATIK"><meta name="description" content="Explore NIT Jamshedpur in 3D. Find a hostel, preview campus roads or open walking directions. Unofficial student guide."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NIT Jamshedpur · Campus explorer</title>
+
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./wayfinding.css"><link rel="stylesheet" href="./walking.css"></head>
+<body><div id="sky"></div><div id="ghost"></div>
+<canvas id="world" aria-label="Interactive 3D campus map. Drag to orbit, right-drag to pan, scroll to zoom, or use the controls." tabindex="0"></canvas>
+<div id="tags"></div><svg id="routeOverlay" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+<div id="walkTools">
+  <button class="frost" id="planWalk" aria-label="Plan a campus walk"><svg viewBox="0 0 24 24" class="icon"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h9a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9"/></svg>Directions</button>
+  <button class="frost" id="locate" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Live GPS</span></button>
+</div>
+<div id="gpsInfo" hidden class="frost" role="status"></div>
+<aside id="walker" class="frost" hidden aria-label="Walking directions">
+  <div class="walkHeader"><span class="kicker">Campus walk</span><button id="fitPath">Fit route</button><button id="closeWalk" aria-label="Close directions">✕</button></div>
+  <div id="pickers"><label>From<select id="fromPlace" aria-label="Start"></select></label>
+    <button id="reverseWalk" title="Swap places" aria-label="Swap start and destination">⇄</button>
+    <label>To<select id="toPlace" aria-label="Destination"></select></label></div>
+  <div id="trip" aria-live="polite"></div>
+  <div id="walkNote"></div>
+</aside>
+
+<section id="street" aria-label="Simulated 3D walk" hidden>
+  <section id="streetInfo" class="frost">
+    <div class="kicker">3D model · Street level</div>
+    <h2 id="streetTitle"></h2>
+    <div class="buttons"><button id="backMap">← Map</button><button id="restartWalk">Start over</button></div>
+  </section>
+  <canvas width="300" height="300" id="roadMini" aria-label="Local roads with blue viewpoint and orange destination direction"></canvas>
+  <div class="frost" id="streetFooter">
+    <button id="face" title="Face the destination"><span id="bearing">↑</span><span id="distance"></span> · Face pin</button>
+    <div id="turns" aria-label="Move to the next viewpoint"></div>
+    <small>Drag to look around · Tap an arrow to move</small>
+  </div>
+</section>
+
+<header id="brand"><div class="kicker">Adityapur &nbsp;·&nbsp; Jharkhand</div><h1>NIT Jamshedpur</h1></header>
+<section id="finder"><div class="find frost"><i data-i="search"></i><input id="query" aria-label="Find a campus place" placeholder="Find a campus place" autocomplete="off" aria-controls="results"><button id="reveal" aria-label="Browse all places" aria-expanded="false" data-i="down"></button></div>
+<div class="frost" id="menu" hidden><div id="cats"></div><div id="results"></div></div></section>
+<button id="north" title="Face north" aria-label="Face north"><svg viewBox="0 0 80 80" id="needle"><g fill="none" stroke="#234759"><circle cx="40" cy="40" r="36" stroke-opacity=".24"/><path d="M5 40h7m56 0h7M40 68v7M16 16l3 3m42 42 3 3M16 64l3-3m42-42 3-3" stroke-width="1.4"/></g><text x="40" y="17" text-anchor="middle" font-size="12" font-weight="1000" fill="#17384a">N</text><path d="M40 21 49 47 40 42 31 47Z" fill="#e35d39"/><path d="M40 64 31 47 40 42 49 47Z" fill="#18455a"/><circle cx="40" cy="42" r="2.2" fill="#fffbe9"/></svg></button>
+<div id="tools"><div class="stack frost"><button id="plus" data-i="plus" title="Zoom in" aria-label="Zoom in"></button><button id="minus" data-i="minus" title="Zoom out" aria-label="Zoom out"></button></div><div class="stack frost"><button id="top" data-i="plan" title="Top-down view" aria-label="Top-down view" aria-pressed="false"></button><button id="showlabels" data-i="label" title="Show or hide labels" aria-label="Labels" aria-pressed="true"></button><button id="home" data-i="fit" title="Reset campus view" aria-label="Reset campus view"></button></div></div>
+<div id="hints"><span><b>Drag</b> to orbit &nbsp; · &nbsp; <b>Scroll</b> to zoom</span><span><b>Right-drag</b> to pan &nbsp; · &nbsp; <b>Click</b> a place</span></div>
+<nav class="frost" id="views" aria-label="Campus views"></nav>
+<button id="credits" class="frost"><i data-i="info"></i>Map notes</button>
+<aside class="frost" id="detail" aria-live="polite" hidden></aside>
+<div id="scale"><span></span><div id="ruler"></div></div>
+<footer id="attr">© OpenStreetMap contributors · Overture Maps Foundation · Mapzen</footer>
+<dialog id="notes"><button class="x" data-i="close" aria-label="Close map notes"></button><div class="kicker">Map notes</div><h2>About this campus model</h2><p>3D campus map by <b>SHOURYA PRATIK</b>. The gold line marks the mapped boundary. Land and trees outside it are imaginary.</p>
+<p>This illustrated model covers the mapped NIT Jamshedpur boundary. It encloses about 288 acres. The institute reports 341.3 acres. Land and recent construction may be missing.</p>
+<p>Roads and most footprints follow public maps. The model uses published storey counts where available. Heights in metres, façades, roofs, landscaping, paths and field markings are artistic estimates. This is an exterior study with no room-level detail.</p>
+<p>Hostel L’s two wings are reconstructions. Hostel M’s site is unconfirmed. The RLB Hall and health centre identifications are approximate. Machine-detected outbuildings may include errors.</p>
+<h3>Finding your way</h3><p>This is an unofficial student guide. Select a place to explore the 3D model at street level. Each arrow moves to another simulated viewpoint. The mini-map shows nearby roads, your viewing direction in blue and the direction of the selected pin in orange. Paths and entrances may differ on campus.</p>
+<p>Directions use the shortest connected path in our walking map. A and B mark road access points. The small dots mark your places. Distances and times exclude gaps between those points and the pins. Access, crossings and entrances are unverified. Check signs and respect local restrictions.</p>
+ <p>Live GPS requests permission and shows your position with an accuracy circle. The explorer uses it locally and omits it from shared links. Tap Stop GPS to clear it. Choose a starting landmark to plan without GPS.</p><h3>Controls</h3><p>Drag to orbit. Hold Shift while dragging or use two fingers to pan. Pinch or scroll to zoom. Pick a label or use search to visit a landmark. Use the arrow keys to pan, + or − to zoom, and Home to reset.</p>
+<h3>Sources</h3><ul>
+<li>NIT building inventory, annual report, north campus aerial and hostel photographs.</li>
+<li>Geodata © OpenStreetMap contributors and Overture Maps Foundation, including Google Open Buildings and Microsoft building footprints. Adapted geodata under ODbL 1.0.</li>
+<li>Relief adapted from Mapzen Terrain Tiles, accessed 18 December 2026. SRTM data courtesy of the USGS. Elevations are smoothed locally for model surfaces.</li></ul>
+<details><summary>Source addresses</summary><p><b>OpenStreetMap contributors</b><br>https://www.openstreetmap.org/copyright</p><p><b>Overture Maps Foundation</b><br>https://docs.overturemaps.org/attribution/</p><p><b>mapped NIT Jamshedpur boundary</b><br>https://www.openstreetmap.org/way/1038073929</p><p><b>institute reports 341.3 acres</b><br>https://www.nitjsr.ac.in/Institute/About_NITJSR</p><p><b>NIT building inventory</b><br>https://nitjsr.ac.in/backend/uploads/tender/add/e76a638a-428e-4177-b166-3253a80bed9b-Tendernotice_1%20%284%29.pdf#page=17</p><p><b>annual report</b><br>https://nitjsr.ac.in/backend/uploads/rti/new/AnnualReportENG2024-25.pdf#page=25</p><p><b>north campus aerial</b><br>https://nitjsr.ac.in/backend/uploads/old_minutes/minutes_of_finance/47fc.pdf#page=19</p><p><b>hostel photographs</b><br>https://nitjsr.ac.in/backend/uploads/recruitments/f43607c3-985c-4f56-b9f6-584308755821-Institute_Annual_Magazine__Manthan_2026__compressed.pdf#page=109</p><p><b>ODbL 1.0</b><br>https://opendatacommons.org/licenses/odbl/1-0/</p><p><b>Mapzen Terrain Tiles</b><br>https://registry.opendata.aws/terrain-tiles/</p></details><button class="download" id="getdata"><i data-i="download"></i>Save map data · GeoJSON</button></dialog>
+<div id="loading" class="frost" role="status"><span>Opening campus…</span><a href="./assets/map.png" target="_blank" rel="noopener">Open the illustrated map</a></div>
+<script type="module" src="./viewer.js"></script>
+</body></html>
